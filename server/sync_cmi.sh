@@ -60,6 +60,8 @@ if ! python3 -c "import json,sys; d=json.load(open(sys.argv[1])); sys.exit(0 if 
 fi
 
 mv -f "$TMP" "$REPO/data.json"
+# mktemp สร้างไฟล์สิทธิ์ 600 — ต้องเปิดให้อ่านได้ ไม่อย่างนั้นเว็บรวมแดชบอร์ด (user portal) อ่านไม่ได้
+chmod 644 "$REPO/data.json"
 trap - EXIT
 log "ได้ข้อมูลใหม่เรียบร้อย ($SIZE ไบต์)"
 
